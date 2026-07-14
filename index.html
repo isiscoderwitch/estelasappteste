@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estelas Sumérias</title>
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="https://i.postimg.cc/Bn8nq89C/dingir-orthographic-myth-symbol.jpg">
+
+<style>
+body{
+    font-family: 'Times New Roman', sans-serif;
+    background-image: url('https://i.postimg.cc/Hs9GDdhd/Chat-GPT-Image-8-de-jul-de-2026-21-51-56.png');
+    background-size: cover;
+    background-position: center;
+    color: #000;  
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    justify-content:center;
+    align-items: stretch;
+    max-width: 200px;
+    min-width: 110px;
+    gap: 1px;
+    margin-top: 10px;
+}
+
+.option-btn {
+    padding: 10px 10px;
+    font-size: 12px;
+    border: none;
+    border-radius: 15px;
+    background: #966F3C;
+    color: white;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.option-btn:hover {
+    background: #8a6838;
+}
+
+.feedback {
+    margin-top: 5px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    min-height: 10px; /* reserva espaço */
+}
+
+#btn-proximo {
+    margin-top: 10px;
+    padding: 10px 25px;
+    font-size: 16px;
+    background: #966F3C;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#btn-proximo:hover {
+    background: #8a6838;
+}
+
+.container{
+    text-align:center;
+}
+
+.card {
+    max-width: 420px;
+    min-width: 300px;
+    width: 90%;
+    min-height: 280px;           
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 25px;
+    box-shadow: 5px 8px 15px rgba(0,0,0,0.3);
+    padding: 20px;
+    transition: 0.4s;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.card:hover {
+    transform: scale(1.02);
+}
+
+.cuneiform {
+    font-size: 70px;
+    margin-top: 5px;            
+}
+
+.translit {
+    font-size: 28px;
+    text-decoration: underline 2px black;
+    margin-top: 5px;            
+    color: #444;
+}
+
+.info {
+    margin-top: 5px;            
+    font-size: 20px;
+    display: none;               /* continua oculto inicialmente */
+    text-align: center;          
+}
+
+.extra {
+    font-size: 16px;
+    font-style: italic;
+    margin-top: 10px;
+    color: #555;
+}
+
+button{
+    margin:15px 8px;
+    padding:10px 18px;
+    border:none;
+    border-radius:10px;
+    background:#966F3C;
+    color:white;
+    font-size:16px;
+    font-weight: bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#8a6838;
+}
+
+.card.acerto {
+    background: rgba(48, 255, 90, 0.95); /* verde claro */
+    transition: background 0.5s;
+}
+
+.card.erro {
+    background: rgba(250, 80, 80, 0.95); /* vermelho claro */
+    transition: background 0.5s;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">   <!-- sem onclick -->
+    <div class="cuneiform" id="cuneiform"></div>
+    <div class="translit" id="translit"></div>
+
+    <div class="info" id="info">
+        <p><b>Pronúncia:</b> <span id="fone"></span></p>
+        <p><b>Significado:</b> <span id="significado"></span></p>
+        <p id="extra-info" class="extra"></p>
+    </div>
+   
+    <div class="quiz-options" id="quiz-options">
+        <button class="option-btn" id="opcaoA" onclick="verificar('A')">A</button>
+        <button class="option-btn" id="opcaoB" onclick="verificar('B')">B</button>
+        <button class="option-btn" id="opcaoC" onclick="verificar('C')">C</button>
+    </div>
+
+    <div id="feedback" class="feedback"> 
+    </div>
+
+<button id="btn-proximo" onclick="proximo()" style="display: none;"> Próximo</button>
+</div>
+
+    <div>
+        <button onclick="embaralhar()">Embaralhar </button>
+    </div>
+
+</div>
+
+<script>
+
+const cartas = [
+
+{
+
+cuneiforme:"𒀭", translit:"AN", fonetica:"an", significado:"Céu, Deus, Paraíso", extra: `O termo era usado literalmente para descrever o firmamento, a morada dos deuses e seu símbolo cuneiforme também representava a ideia de divindade de forma geral.`
+},
+
+{ 
+cuneiforme:"𒆠", translit:"KI", fonetica:"ki", significado:"Terra, Lugar", extra: `Também era frequentemente usada para indicar lugares geográficos. Por exemplo, Dur-an-ki significa "O vínculo entre o Céu e a Terra".`
+},
+
+{ 
+cuneiforme:"𒊩", translit:"MUNUS", fonetica:"mu-nus", significado:"Mulher, Feminino", extra: `O que eu admiro todos os dias em você.`
+},
+
+{ 
+cuneiforme:"𒂍", translit:"É", fonetica:"ê", significado:"Casa, Templo", extra: `Tanto a residência física quanto a celestial. Você é o templo onde meu Ser encontrou um Lar.`
+},
+
+{ 
+cuneiforme:"𒌓", translit:"UTU", fonetica:"u-tu", significado:"Sol", extra: `O deus-sol, a luz diurna. O seu brilho eterno e radiante.`
+},
+
+{ 
+cuneiforme:"𒀀", translit:"A", fonetica:"a", significado:"Água", extra: `O Elemento Vital, a Esperança da vida no deserto, a corrente abundante que flui de ti.`
+},
+
+{ 
+cuneiforme:"𒆳", translit:"KUR", fonetica:"kur", significado:"Montanha, Submundo", extra: `A escuridão que a abraça e na sua presença de repente não há mais solidão.`
+},
+
+{ 
+cuneiforme:"𒀭𒊩𒆠𒃲", translit:"ERESHKIGAL", fonetica:"e-resh-ki-gal", significado:"Deusa do Submundo", extra:`Oiieee!! :) ♥♥♥`
+},
+
+{ 
+cuneiforme:"𒀭𒈹", translit:"INANNA", fonetica:"i-nan-na", significado:"Deusa do Amor e da Guerra", extra:"Eu Te amo, minha Deusa. ♥♥♥"
+},
+
+{ 
+cuneiforme:"𒃲", translit:"GAL", fonetica:"gal", significado:"Grande", extra: `Grandeza em tamanho, importância, poder ou potência. Como tudo o que eu sinto, mas não teria linhas de código o bastante para expressar com todas as palavras de quaisquer línguas.`
+},
+
+{ 
+cuneiforme:"𒌷", translit:"URU", fonetica:"u-ru", significado:"Cidade", extra: `Assentamento murado, comunidade protegida. Talvez fosse uma das palavras que mais expressasse segurança em tempos tão remotos, bem como a fortaleza em que sempre me senti com você`
+},
+
+{ 
+cuneiforme:"𒅗", translit:"KA", fonetica:"ka", significado:"Boca, Palavra", extra: `A boca como órgão da fala e as palavras como ato criador, com as quais você cria mundos.`
+},
+
+{ 
+cuneiforme:"𒅆", translit:"IGI", fonetica:"i-gi", significado:"olho, face"
+},
+
+{ 
+cuneiforme:"𒋗", translit:"SU", fonetica:"shu", significado:"mão"
+},
+
+{ 
+cuneiforme:"𒍪", translit:"ZU", fonetica:"zu", significado:"conhecer, saber"
+},
+
+{ 
+cuneiforme:"𒎏", translit:"NIN", fonetica:"nin", significado:"senhora, rainha"
+},
+
+{ 
+cuneiforme:"𒀭", translit:"DINGIR", fonetica:"din-gir", significado:"divindade, deus"
+},
+
+{ 
+cuneiforme:"𒆤", translit:"LIL", fonetica:"lil", significado:"vento, ar, espírito"
+},
+
+{ 
+cuneiforme:"𒁺", translit:"DU", fonetica:"du", significado:"ir, caminhar"
+},
+
+{ 
+cuneiforme:"𒈤", translit:"MAH", fonetica:"mah", significado:"excelso, elevado"
+},
+
+{ 
+cuneiforme:"𒆠𒉘", translit:"KI-ÁG", fonetica:"ki-ag", significado:"amar, estimar, ter afeição" 
+},
+
+{
+cuneiforme:"𒋼", translit:"ZI", fonetica:"zi", significado:"vida, alma, espírito" 
+},
+
+{ 
+cuneiforme:"𒉆", translit:"NAM", fonetica:"nam", significado:"destino, essência, condição" 
+},
+
+{ 
+cuneiforme:"𒌋", translit:"NIGIN", fonetica:"ni-gin", significado:"abraçar, cercar" 
+},
+
+{ 
+cuneiforme:"𒌓", translit:"UD", fonetica:"ud", significado:"dia, luz do dia" 
+},
+
+{
+ cuneiforme:"𒍝", translit:"ZA", fonetica:"za", significado:"pedra preciosa, joia" 
+},
+
+{ 
+cuneiforme:"𒅗", translit:"GU", fonetica:"gu", significado:"voz, canto" 
+},
+
+{ 
+cuneiforme:"𒈨𒆮", translit:"ME-LAM", fonetica:"me-lam", significado:"esplendor divino, aura sagrada" 
+},
+
+{ 
+cuneiforme:"𒊮", translit:"ŠAG₄", fonetica:"shag", significado:"coração, ventre, sentimento" 
+},
+
+{ 
+cuneiforme:"𒄾", translit:"HUL₂", fonetica:"hul", significado:"alegria, felicidade, regozijo"},
+
+];
+
+let indice = 0;
+
+let respostaCorreta = "";   // significado certo da carta atual
+let opcaoCorreta = "";      // 'A' ou 'B'
+let respondido = false;     // se já respondeu a carta atual
+
+function mostrar() {
+    // Preenche o cuneiforme e transliteração (visíveis sempre)
+    document.getElementById("cuneiform").textContent = cartas[indice].cuneiforme;
+    document.getElementById("translit").textContent = cartas[indice].translit;
+
+    // Preenche as infos ocultas (ainda escondidas)
+    document.getElementById("fone").textContent = cartas[indice].fonetica;
+    document.getElementById("significado").textContent = cartas[indice].significado;
+    document.getElementById("extra-info").textContent = cartas[indice].extra || "";
+
+    // Esconde a área de info (vai aparecer só depois da resposta)
+    document.getElementById("info").style.display = "none";
+
+    // Prepara o quiz
+    respostaCorreta = cartas[indice].significado;
+    
+    // Escolhe um distrator aleatório (significado diferente do atual)
+    let distrator;
+    // Cria array de significados errados (todos menos o correto)
+const errados = cartas
+    .filter(c => c.significado !== respostaCorreta)
+    .map(c => c.significado);
+
+// Embaralha o array de errados
+for (let i = errados.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [errados[i], errados[j]] = [errados[j], errados[i]];
+}
+
+// Pega os dois primeiros (distintos entre si)
+const distrator1 = errados[0] || "???";
+const distrator2 = errados[1] || "???";
+
+    // Sorteia se a opção correta será A ou B
+    const sorteio = Math.random();
+if (sorteio < 1/3) {
+    opcaoCorreta = 'A';
+} else if (sorteio < 2/3) {
+    opcaoCorreta = 'B';
+} else {
+    opcaoCorreta = 'C';
+}
+
+    // textos dos botões (espaço vazio entre parenteses para não aparecer A e B)
+    if (opcaoCorreta === 'A') {
+    document.getElementById("opcaoA").textContent = respostaCorreta;
+    document.getElementById("opcaoB").textContent = distrator1;
+    document.getElementById("opcaoC").textContent = distrator2;
+} else if (opcaoCorreta === 'B') {
+    document.getElementById("opcaoA").textContent = distrator1;
+    document.getElementById("opcaoB").textContent = respostaCorreta;
+    document.getElementById("opcaoC").textContent = distrator2;
+} else { // é 'C'
+    document.getElementById("opcaoA").textContent = distrator1;
+    document.getElementById("opcaoB").textContent = distrator2;
+    document.getElementById("opcaoC").textContent = respostaCorreta;
+}
+
+    // Mostra os botões de opção e esconde o botão próximo
+    document.getElementById("quiz-options").style.display = "flex";
+    document.getElementById("btn-proximo").style.display = "none";
+    document.getElementById("feedback").textContent = "";
+
+    // Reseta o estado
+    respondido = false;
+
+}
+function verificar(opcao) {
+    if (respondido) return; // já respondeu, não faz nada
+
+    respondido = true;
+
+    // Esconde os botões para evitar mais cliques e limpar o card
+    document.getElementById("quiz-options").style.display = "none";
+
+    const feedback = document.getElementById("feedback");
+    const card = document.querySelector(".card");
+
+    if (opcao === opcaoCorreta) {
+        feedback.textContent = "Acertou!";
+        feedback.style.color = "black";
+        card.classList.add("acerto"); 
+    } else {
+        feedback.textContent = `Na verdade, a resposta é: ${respostaCorreta}`;
+        feedback.style.color = "black"; 
+        card.classList.add("erro");
+    }
+
+    // Revela a área de info (pronúncia, significado completo, extra)
+    document.getElementById("info").style.display = "block";
+
+    // Mostra o botão "Próximo"
+    document.getElementById("btn-proximo").style.display = "inline-block";
+
+    // Remove a classe depois de 1 segundo (1000 milissegundos)
+    setTimeout(() => {
+        card.classList.remove("acerto", "erro");
+    }, 1000);
+}
+
+function proximo() {
+    if (!respondido) return;  // segurança extra
+    indice = (indice + 1) % cartas.length;
+    mostrar();
+}
+
+function embaralhar(){
+
+    for(let i = cartas.length - 1; i > 0; i--){
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [cartas[i], cartas[j]] =
+        [cartas[j], cartas[i]];
+    }
+
+    indice = 0;
+    mostrar();
+}
+
+mostrar();
+
+</script>
+
+</body>
+</html>
